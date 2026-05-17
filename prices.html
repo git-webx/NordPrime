@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цены и калькулятор — NordPrime Realty</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* PRICING CARDS */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.price-card {
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  border-radius: 20px; padding: 2.5rem 2rem;
+  position: relative; transition: transform 0.25s, box-shadow 0.25s;
+}
+.price-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(15,42,68,0.12); }
+.price-card.featured {
+  background: var(--navy); border-color: var(--navy);
+  transform: scale(1.03);
+}
+.price-card.featured:hover { transform: scale(1.03) translateY(-6px); }
+.hot-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--navy-dark);
+  font-size: 0.72rem; font-weight: 700; padding: 0.3rem 1rem;
+  border-radius: 100px; white-space: nowrap; letter-spacing: 0.06em;
+}
+.price-name { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray-400); margin-bottom: 0.5rem; }
+.price-card.featured .price-name { color: rgba(255,255,255,0.5); }
+.price-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.price-card.featured .price-title { color: var(--white); }
+.price-desc { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 1.5rem; }
+.price-card.featured .price-desc { color: rgba(255,255,255,0.5); }
+.price-amount { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--navy); line-height: 1; letter-spacing: -0.03em; }
+.price-card.featured .price-amount { color: var(--gold); }
+.price-period { font-size: 0.8rem; color: var(--gray-400); margin-bottom: 2rem; }
+.price-card.featured .price-period { color: rgba(255,255,255,0.4); }
+.price-list { list-style: none; margin-bottom: 2rem; }
+.price-list li {
+  font-size: 0.88rem; padding: 0.55rem 0;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex; align-items: flex-start; gap: 0.65rem;
+  color: var(--gray-600); line-height: 1.45;
+}
+.price-card.featured .price-list li { border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+.price-list li::before {
+  content: '';
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 60%; background-position: center; background-repeat: no-repeat;
+  flex-shrink: 0; margin-top: 2px;
+}
+.price-btn-dark { background: var(--navy); color: var(--white); text-align: center; padding: 0.9rem; border-radius: 8px; font-weight: 700; display: block; transition: background 0.2s; }
+.price-btn-dark:hover { background: var(--gold); color: var(--navy-dark); }
+.price-btn-gold { background: var(--gold); color: var(--navy-dark); text-align: center; padding: 0.9rem; border-radius: 8px; font-weight: 700; display: block; transition: background 0.2s; }
+.price-btn-gold:hover { background: var(--gold-light); }
+
+/* SIMPLE TABLE */
+.price-table {
+  width: 100%; border-collapse: collapse; margin-top: 3rem;
+  background: var(--white); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15,42,68,0.07);
+}
+.price-table th { background: var(--navy); color: var(--white); padding: 1.1rem 1.5rem; text-align: left; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.price-table td { padding: 1rem 1.5rem; border-bottom: 1px solid var(--gray-200); font-size: 0.9rem; color: var(--gray-600); }
+.price-table td:first-child { font-weight: 600; color: var(--navy); }
+.price-table td:last-child { color: var(--navy); font-weight: 700; font-family: 'Playfair Display', serif; font-size: 1rem; }
+.price-table tr:hover td { background: var(--gray-100); }
+.price-table tr:last-child td { border-bottom: none; }
+
+/* CALCULATOR */
+.calc-section { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); }
+.calc-section .sec-title { color: var(--white); }
+.calc-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; margin-top: 3rem; align-items: start; }
+.calc-panel {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 2.5rem;
+}
+.calc-lbl { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; display: block; }
+.calc-select {
+  width: 100%; background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;
+  padding: 0.85rem 1rem; font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem; color: var(--white); outline: none;
+  margin-bottom: 1.5rem; appearance: none; transition: border-color 0.2s; cursor: pointer;
+}
+.calc-select:focus { border-color: var(--gold); }
+.calc-select option { background: #091d30; }
+.slider-wrap { margin-bottom: 1.75rem; }
+.calc-slider {
+  width: 100%; -webkit-appearance: none; height: 4px;
+  border-radius: 2px; background: rgba(255,255,255,0.15);
+  outline: none; margin: 0.5rem 0;
+}
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--gold); cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(212,168,83,0.2);
+}
+.slider-val {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem;
+  font-weight: 700; color: var(--gold); text-align: right; display: block;
+}
+.result-panel {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px; padding: 2.5rem;
+  position: sticky; top: 6rem;
+}
+.res-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); margin-bottom: 0.4rem; }
+.res-val { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; color: var(--white); line-height: 1; margin-bottom: 0.3rem; letter-spacing: -0.02em; }
+.res-note { font-size: 0.78rem; color: rgba(255,255,255,0.3); line-height: 1.6; margin-bottom: 2rem; }
+.res-divider { width: 40px; height: 2px; background: var(--gold); margin: 1.5rem 0; }
+.res-comm-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); margin-bottom: 0.3rem; }
+.res-comm { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--gold); font-weight: 700; }
+.res-breakdown { margin-top: 1.5rem; background: rgba(255,255,255,0.04); border-radius: 10px; padding: 1rem 1.25rem; }
+.res-row { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.82rem; color: rgba(255,255,255,0.4); border-bottom: 1px solid rgba(255,255,255,0.05); }
+.res-row:last-child { border-bottom: none; }
+.res-row strong { color: rgba(255,255,255,0.7); }
+
+@media (max-width: 1024px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-card.featured { transform: none; }
+  .calc-wrap { grid-template-columns: 1fr; }
+  .result-panel { position: static; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span>›</span><span>Цены</span></div>
+    <div class="page-hero-badge">💰 Прозрачное ценообразование</div>
+    <h1>Цены без<br><em>скрытых платежей</em></h1>
+    <p>Все условия фиксируются в договоре до начала работы. Никаких сюрпризов.</p>
+  </div>
+</section>
+
+<!-- PRICING CARDS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="anim"><span class="tag">Пакеты услуг</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Выберите подходящий пакет</h2></div>
+    <div class="pricing-grid">
+      <div class="price-card anim anim-d1">
+        <div class="price-name">Базовый</div>
+        <div class="price-title">Покупка</div>
+        <div class="price-desc">Для тех, кто уже знает чего хочет</div>
+        <div class="price-amount">1,5%</div>
+        <div class="price-period">от стоимости объекта</div>
+        <ul class="price-list">
+          <li>Консультация и определение критериев</li>
+          <li>Подбор объектов из базы</li>
+          <li>Организация показов</li>
+          <li>Проверка документов</li>
+          <li>Сопровождение сделки</li>
+        </ul>
+        <a href="contacts.html" class="price-btn-dark">Выбрать</a>
+      </div>
+      <div class="price-card featured anim anim-d2">
+        <div class="hot-badge">🔥 Хит продаж</div>
+        <div class="price-name">Популярный</div>
+        <div class="price-title">Продажа</div>
+        <div class="price-desc">Продаём быстро и по максимуму</div>
+        <div class="price-amount">2%</div>
+        <div class="price-period">от стоимости объекта</div>
+        <ul class="price-list">
+          <li>Профессиональная оценка</li>
+          <li>Фотосъёмка и подготовка объявлений</li>
+          <li>Реклама на 15+ платформах</li>
+          <li>Отбор и проверка покупателей</li>
+          <li>Ведение переговоров</li>
+          <li>Полное юридическое сопровождение</li>
+        </ul>
+        <a href="contacts.html" class="price-btn-gold">Выбрать</a>
+      </div>
+      <div class="price-card anim anim-d3">
+        <div class="price-name">Комплекс</div>
+        <div class="price-title">Продажа + Покупка</div>
+        <div class="price-desc">Альтернативная сделка под ключ</div>
+        <div class="price-amount">от 2,5%</div>
+        <div class="price-period">обсуждается индивидуально</div>
+        <ul class="price-list">
+          <li>Продажа вашей квартиры</li>
+          <li>Одновременный подбор новой</li>
+          <li>Координация сложной альтернативы</li>
+          <li>Полное юридическое сопровождение</li>
+          <li>Приоритетная поддержка 24/7</li>
+          <li>Скидка при повторном обращении</li>
+        </ul>
+        <a href="contacts.html" class="price-btn-dark">Обсудить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE TABLE -->
+<section class="section-pad" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="anim"><span class="tag">Все услуги и цены</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Полный прайс-лист</h2></div>
+    <table class="price-table anim anim-d2">
+      <thead>
+        <tr><th>Услуга</th><th>Что включено</th><th>Стоимость</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🏠 Покупка квартиры</td><td>Подбор, проверка, переговоры, сопровождение</td><td>1,5% от суммы</td></tr>
+        <tr><td>💼 Продажа квартиры</td><td>Оценка, фото, реклама, покупатель, документы</td><td>2% от суммы</td></tr>
+        <tr><td>🔄 Альтернативная сделка</td><td>Продажа + покупка одновременно</td><td>от 2,5%</td></tr>
+        <tr><td>🔑 Аренда (снять)</td><td>Подбор, показы, проверка, договор</td><td>50% от мес. ставки</td></tr>
+        <tr><td>🏠 Аренда (сдать)</td><td>Реклама, отбор арендаторов, договор</td><td>50% от мес. ставки</td></tr>
+        <tr><td>🏗️ Новостройки</td><td>Подбор ЖК, застройщик, ипотека</td><td>Бесплатно</td></tr>
+        <tr><td>🏦 Ипотечный брокер</td><td>Заявки в 20+ банков, лучшая ставка</td><td>Бесплатно</td></tr>
+        <tr><td>⚖️ Юр. проверка объекта</td><td>ЕГРН, история, обременения</td><td>15 000 ₽</td></tr>
+        <tr><td>📋 Юр. сопровождение</td><td>Договоры, регистрация, сопровождение</td><td>от 25 000 ₽</td></tr>
+        <tr><td>📊 Оценка стоимости</td><td>Рыночная оценка для продажи/ипотеки</td><td>от 5 000 ₽</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section-pad calc-section">
+  <div class="container">
+    <div class="anim"><span class="tag" style="background:rgba(212,168,83,0.15)">Калькулятор</span></div>
+    <div class="anim anim-d1">
+      <h2 class="sec-title">Рассчитайте стоимость<br>вашей квартиры</h2>
+      <p style="color:rgba(255,255,255,0.5);margin-top:0.5rem">Введите параметры — получите предварительную оценку и стоимость комиссии</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-panel anim anim-d1">
+        <label class="calc-lbl">Тип объекта</label>
+        <select class="calc-select" id="propType">
+          <option value="1">Вторичное жильё</option>
+          <option value="0.9">Новостройка (готовая)</option>
+          <option value="0.75">Новостройка (строящаяся)</option>
+          <option value="1.35">Элитная недвижимость</option>
+          <option value="0.65">Комната</option>
+        </select>
+
+        <label class="calc-lbl">Район Санкт-Петербурга</label>
+        <select class="calc-select" id="district">
+          <option value="1.3">Центральный</option>
+          <option value="1.25">Петроградский</option>
+          <option value="1.15">Василеостровский</option>
+          <option value="1.1">Адмиралтейский</option>
+          <option value="1.05">Московский</option>
+          <option value="1">Калининский</option>
+          <option value="0.95">Невский</option>
+          <option value="0.9">Выборгский</option>
+          <option value="0.88">Красногвардейский</option>
+          <option value="0.85">Приморский</option>
+          <option value="0.82">Кировский</option>
+          <option value="0.78">Красносельский</option>
+        </select>
+
+        <label class="calc-lbl">Количество комнат</label>
+        <select class="calc-select" id="rooms">
+          <option value="0.7">Студия</option>
+          <option value="0.85">1-комнатная</option>
+          <option value="1" selected>2-комнатная</option>
+          <option value="1.2">3-комнатная</option>
+          <option value="1.5">4+ комнатная</option>
+        </select>
+
+        <div class="slider-wrap">
+          <label class="calc-lbl">Площадь квартиры</label>
+          <input type="range" class="calc-slider" id="area" min="18" max="200" value="62">
+          <span class="slider-val" id="areaVal">62 м²</span>
+        </div>
+
+        <div class="slider-wrap">
+          <label class="calc-lbl">Этаж</label>
+          <input type="range" class="calc-slider" id="floor" min="1" max="30" value="7">
+          <span class="slider-val" id="floorVal">7 этаж</span>
+        </div>
+
+        <div class="slider-wrap">
+          <label class="calc-lbl">Состояние квартиры</label>
+          <select class="calc-select" id="condition" style="margin-bottom:0">
+            <option value="0.85">Без ремонта</option>
+            <option value="1" selected>Стандартный ремонт</option>
+            <option value="1.15">Евроремонт</option>
+            <option value="1.3">Дизайнерский ремонт</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-panel anim anim-d2">
+        <div class="res-lbl">Ориентировочная стоимость</div>
+        <div class="res-val" id="totalPrice">12 400 000 ₽</div>
+        <div class="res-note">Оценка по актуальным рыночным данным СПб. Точная стоимость — после осмотра специалистом.</div>
+        <div class="res-divider"></div>
+        <div class="res-comm-lbl">Комиссия агентства</div>
+        <div class="res-comm" id="commVal">186 000 ₽</div>
+        <div class="res-breakdown">
+          <div class="res-row"><span>Цена за м²</span><strong id="pricePerM">200 000 ₽</strong></div>
+          <div class="res-row"><span>Площадь</span><strong id="areaDisp">62 м²</strong></div>
+          <div class="res-row"><span>Этаж (коэффициент)</span><strong id="floorCoeff">1.00</strong></div>
+          <div class="res-row"><span>Тип комиссии</span><strong>1.5%</strong></div>
+        </div>
+        <a href="contacts.html" class="btn-primary" style="display:block;text-align:center;margin-top:1.5rem">Получить точную оценку</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ MINI -->
+<section class="section-pad" style="background:var(--gray-100)">
+  <div class="container" style="max-width:800px">
+    <div class="anim"><span class="tag">Вопросы о ценах</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Часто спрашивают</h2></div>
+    <div style="margin-top:2rem">
+      <div class="faq-item anim anim-d1" style="background:var(--white);border-radius:12px;margin-bottom:0.75rem;overflow:hidden;border:1px solid var(--gray-200)">
+        <div class="faq-q" style="padding:1.25rem 1.5rem;font-weight:600;font-size:0.9rem;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center">Почему комиссия 1,5–2%, а не фиксированная сумма?<span style="font-size:1.3rem;color:var(--gold)">+</span></div>
+        <div class="faq-a" style="max-height:0;overflow:hidden;transition:max-height .35s,padding .35s"><p style="font-size:0.88rem;color:var(--gray-600);line-height:1.7;padding:0 1.5rem 1.25rem">Процент мотивирует нас продать дороже — наш доход растёт вместе с вашим результатом. Фиксированная сумма не создаёт такого стимула.</p></div>
+      </div>
+      <div class="faq-item anim anim-d2" style="background:var(--white);border-radius:12px;margin-bottom:0.75rem;overflow:hidden;border:1px solid var(--gray-200)">
+        <div class="faq-q" style="padding:1.25rem 1.5rem;font-weight:600;font-size:0.9rem;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center">Кто платит комиссию — покупатель или продавец?<span style="font-size:1.3rem;color:var(--gold)">+</span></div>
+        <div class="faq-a" style="max-height:0;overflow:hidden;transition:max-height .35s,padding .35s"><p style="font-size:0.88rem;color:var(--gray-600);line-height:1.7;padding:0 1.5rem 1.25rem">Зависит от услуги. При продаже — платит продавец. При покупке — покупатель. При работе с новостройками — комиссию платит застройщик, для вас бесплатно.</p></div>
+      </div>
+      <div class="faq-item anim anim-d3" style="background:var(--white);border-radius:12px;margin-bottom:0.75rem;overflow:hidden;border:1px solid var(--gray-200)">
+        <div class="faq-q" style="padding:1.25rem 1.5rem;font-weight:600;font-size:0.9rem;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center">Есть ли скрытые платежи помимо комиссии?<span style="font-size:1.3rem;color:var(--gold)">+</span></div>
+        <div class="faq-a" style="max-height:0;overflow:hidden;transition:max-height .35s,padding .35s"><p style="font-size:0.88rem;color:var(--gray-600);line-height:1.7;padding:0 1.5rem 1.25rem">Нет. Все расходы фиксируются в договоре до начала работы. Госпошлина за регистрацию — стандартная по закону и не относится к нашей комиссии.</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="faq.html" class="btn-navy">Все вопросы и ответы</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav-footer.js"></script>
+<script src="main.js"></script>
+<script>
+const BASE = 155000;
+function recalc() {
+  const area      = +document.getElementById('area').value;
+  const type      = +document.getElementById('propType').value;
+  const dist      = +document.getElementById('district').value;
+  const rooms     = +document.getElementById('rooms').value;
+  const condition = +document.getElementById('condition').value;
+  const floor     = +document.getElementById('floor').value;
+  const floorMul  = floor <= 2 ? 0.95 : floor >= 15 ? 1.04 : 1.0;
+
+  const ppm   = Math.round(BASE * type * dist * rooms * condition / 1000) * 1000;
+  const total = Math.round(area * ppm / 100000) * 100000;
+  const comm  = Math.round(total * 0.015 / 10000) * 10000;
+
+  document.getElementById('totalPrice').textContent = total.toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('commVal').textContent    = comm.toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('pricePerM').textContent  = ppm.toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('areaDisp').textContent   = area + ' м²';
+  document.getElementById('floorCoeff').textContent = floorMul.toFixed(2);
+}
+document.getElementById('area').addEventListener('input', function() {
+  document.getElementById('areaVal').textContent = this.value + ' м²'; recalc();
+});
+document.getElementById('floor').addEventListener('input', function() {
+  document.getElementById('floorVal').textContent = this.value + ' этаж'; recalc();
+});
+['propType','district','rooms','condition'].forEach(id => {
+  document.getElementById(id).addEventListener('change', recalc);
+});
+recalc();
+</script>
+</body>
+</html>

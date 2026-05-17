@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О нас — NordPrime Realty</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-img {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy-light));
+  border-radius: 20px; height: 480px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem; position: relative; overflow: hidden;
+}
+.about-img::after { content: '🏢'; opacity: 0.25; font-size: 12rem; position: absolute; }
+.about-badge {
+  position: absolute; bottom: 2rem; left: 2rem;
+  background: var(--gold); color: var(--navy-dark);
+  padding: 1rem 1.5rem; border-radius: 12px;
+  font-weight: 700; font-size: 0.85rem;
+  box-shadow: 0 8px 25px rgba(212,168,83,0.35);
+  z-index: 1;
+}
+.about-badge strong { font-family: 'Playfair Display', serif; font-size: 1.8rem; display: block; }
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.val-card {
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  border-radius: 16px; padding: 2rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.val-card:hover { transform: translateY(-5px); box-shadow: 0 16px 45px rgba(15,42,68,0.1); }
+.val-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.val-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+.val-card p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.65; }
+
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.team-card { text-align: center; }
+.team-avatar {
+  width: 100%; aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  border-radius: 16px; margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; font-family: 'Playfair Display', serif;
+  font-weight: 700; color: var(--white); letter-spacing: -0.02em;
+}
+.team-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+.team-card .role { font-size: 0.8rem; color: var(--gray-400); margin-bottom: 0.5rem; }
+.team-card .exp { font-size: 0.78rem; color: var(--gold); font-weight: 600; }
+
+.stats-dark { background: var(--navy); padding: var(--section) 0; }
+.stats-dark .sec-title { color: var(--white); }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; }
+.stat-box { text-align: center; padding: 2rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; }
+.stat-box strong { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--gold); display: block; line-height: 1; }
+.stat-box span { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem; display: block; }
+
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.cert-card {
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  border-radius: 16px; padding: 1.5rem 2rem;
+  display: flex; align-items: center; gap: 1rem;
+  transition: transform 0.25s;
+}
+.cert-card:hover { transform: translateY(-3px); }
+.cert-icon { font-size: 2rem; flex-shrink: 0; }
+.cert-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+.cert-card p { font-size: 0.8rem; color: var(--gray-400); }
+
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img { height: 300px; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .certs-grid { grid-template-columns: 1fr 1fr; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .certs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a><span>›</span><span>О нас</span>
+    </div>
+    <div class="page-hero-badge">🏆 Лучшее агентство СПб 2024</div>
+    <h1>14 лет строим<br><em>доверие</em></h1>
+    <p>NordPrime Realty — одно из ведущих риелторских агентств Санкт-Петербурга. Мы не просто проводим сделки — мы помогаем людям менять жизнь к лучшему.</p>
+  </div>
+</section>
+
+<!-- ABOUT MAIN -->
+<section class="section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="anim">
+        <div class="about-img">
+          <div class="about-badge"><strong>2010</strong>год основания</div>
+        </div>
+      </div>
+      <div class="anim anim-d2">
+        <span class="tag">Наша история</span>
+        <h2 class="sec-title">Начинали с 3 человек,<br>выросли до команды 42</h2>
+        <div class="gold-divider"></div>
+        <p style="color:var(--gray-600);line-height:1.8;margin-bottom:1.25rem">В 2010 году три риелтора с опытом и принципами основали NordPrime Realty с простой идеей: делать сделки с недвижимостью честными, прозрачными и безопасными для клиента.</p>
+        <p style="color:var(--gray-600);line-height:1.8;margin-bottom:1.25rem">Сегодня нас 42 специалиста — риелторы, юристы, ипотечные брокеры и маркетологи. Мы провели более 2 400 сделок и помогли тысячам петербуржцев найти свой дом.</p>
+        <p style="color:var(--gray-600);line-height:1.8;margin-bottom:2rem">Каждая сделка для нас — это история конкретного человека, которому важно сделать правильный выбор.</p>
+        <a href="contacts.html" class="btn-navy">Познакомиться с командой</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section-pad" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="anim"><span class="tag">Наши принципы</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Чем мы отличаемся</h2></div>
+    <div class="values-grid">
+      <div class="val-card anim anim-d1">
+        <span class="val-icon">⚖️</span>
+        <h3>Юридическая защита</h3>
+        <p>Каждый объект проверяет штатный юрист. История, обременения, долги — всё до подписания.</p>
+      </div>
+      <div class="val-card anim anim-d2">
+        <span class="val-icon">🔍</span>
+        <h3>Полная прозрачность</h3>
+        <p>Никаких скрытых платежей. Все условия фиксируются в договоре перед стартом работы.</p>
+      </div>
+      <div class="val-card anim anim-d3">
+        <span class="val-icon">🤝</span>
+        <h3>На стороне клиента</h3>
+        <p>Ведём переговоры от вашего имени, добиваемся лучших условий. Ваши интересы — наш приоритет.</p>
+      </div>
+      <div class="val-card anim anim-d1">
+        <span class="val-icon">📊</span>
+        <h3>Точная оценка</h3>
+        <p>Оцениваем по реальным данным рынка, а не завышаем чтобы понравиться. Честно с первой встречи.</p>
+      </div>
+      <div class="val-card anim anim-d2">
+        <span class="val-icon">⚡</span>
+        <h3>Скорость результата</h3>
+        <p>Средний срок продажи — 18 дней. Первые варианты для покупки — в день обращения.</p>
+      </div>
+      <div class="val-card anim anim-d3">
+        <span class="val-icon">🎯</span>
+        <h3>Специализация</h3>
+        <p>Работаем только в Санкт-Петербурге. Знаем цену в каждом доме, каждом дворе города.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-dark">
+  <div class="container">
+    <div class="anim"><span class="tag" style="background:rgba(212,168,83,0.15)">Цифры</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">NordPrime в цифрах</h2></div>
+    <div class="stats-row">
+      <div class="stat-box anim anim-d1">
+        <strong><span data-target="2400" data-suffix="+">0</span></strong>
+        <span>сделок проведено</span>
+      </div>
+      <div class="stat-box anim anim-d2">
+        <strong>14 лет</strong>
+        <span>на рынке СПб</span>
+      </div>
+      <div class="stat-box anim anim-d3">
+        <strong>42</strong>
+        <span>специалиста в команде</span>
+      </div>
+      <div class="stat-box anim anim-d4">
+        <strong><span data-target="98" data-suffix="%">0</span></strong>
+        <span>клиентов рекомендуют</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section-pad">
+  <div class="container">
+    <div class="anim"><span class="tag">Команда</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Ключевые специалисты</h2><p class="sec-sub">Профессионалы с опытом от 7 лет в рынке недвижимости Петербурга</p></div>
+    <div class="team-grid">
+      <div class="team-card anim anim-d1">
+        <div class="team-avatar">АВ</div>
+        <h3>Александр Волков</h3>
+        <div class="role">Основатель, управляющий партнёр</div>
+        <div class="exp">14 лет опыта</div>
+      </div>
+      <div class="team-card anim anim-d2">
+        <div class="team-avatar">МК</div>
+        <h3>Марина Козлова</h3>
+        <div class="role">Старший риелтор, элитная недвижимость</div>
+        <div class="exp">11 лет опыта</div>
+      </div>
+      <div class="team-card anim anim-d3">
+        <div class="team-avatar">ДС</div>
+        <h3>Дмитрий Соболев</h3>
+        <div class="role">Руководитель юридического отдела</div>
+        <div class="exp">9 лет опыта</div>
+      </div>
+      <div class="team-card anim anim-d4">
+        <div class="team-avatar">ЕП</div>
+        <h3>Елена Павлова</h3>
+        <div class="role">Ипотечный брокер</div>
+        <div class="exp">8 лет опыта</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="section-pad" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="anim"><span class="tag">Лицензии и партнёры</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Нам можно доверять</h2></div>
+    <div class="certs-grid">
+      <div class="cert-card anim anim-d1"><span class="cert-icon">🏅</span><div><h4>Член РГР</h4><p>Российская гильдия риелторов с 2011 года</p></div></div>
+      <div class="cert-card anim anim-d2"><span class="cert-icon">⭐</span><div><h4>Рейтинг 4.9 / 5.0</h4><p>Авито Недвижимость, 847 отзывов</p></div></div>
+      <div class="cert-card anim anim-d3"><span class="cert-icon">🏦</span><div><h4>Партнёр 20+ банков</h4><p>Сбер, ВТБ, Альфа, Газпромбанк и другие</p></div></div>
+      <div class="cert-card anim anim-d1"><span class="cert-icon">📋</span><div><h4>Лицензия №47-00-000123</h4><p>Деятельность в сфере недвижимости</p></div></div>
+      <div class="cert-card anim anim-d2"><span class="cert-icon">🔐</span><div><h4>152-ФЗ</h4><p>Полное соответствие закону о персональных данных</p></div></div>
+      <div class="cert-card anim anim-d3"><span class="cert-icon">🏆</span><div><h4>ТОП-10 агентств СПб</h4><p>По версии Restate.ru 2024</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav-footer.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

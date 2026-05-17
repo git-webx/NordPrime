@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Услуги — NordPrime Realty</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.srv-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+.srv-detail {
+  border: 1.5px solid var(--gray-200); border-radius: 20px; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.srv-detail:hover { transform: translateY(-5px); box-shadow: 0 16px 45px rgba(15,42,68,0.1); }
+.srv-detail-head {
+  background: var(--navy); padding: 2rem;
+  display: flex; align-items: center; gap: 1.25rem;
+}
+.srv-detail-icon { font-size: 2.5rem; }
+.srv-detail-head h3 { font-size: 1.3rem; font-weight: 700; color: var(--white); }
+.srv-detail-head p { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+.srv-detail-body { padding: 2rem; }
+.srv-detail-body ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+.srv-detail-body ul li {
+  font-size: 0.88rem; color: var(--gray-600); line-height: 1.6;
+  padding-left: 1.25rem; position: relative;
+}
+.srv-detail-body ul li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+.srv-price-tag { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); border-top: 1px solid var(--gray-200); padding-top: 1rem; }
+.srv-link-btn { display: inline-block; margin-top: 1rem; color: var(--navy); font-weight: 600; font-size: 0.85rem; border: 1.5px solid var(--navy); padding: 0.5rem 1.25rem; border-radius: 6px; transition: all 0.2s; }
+.srv-link-btn:hover { background: var(--navy); color: var(--white); }
+
+.process-v {
+  display: grid; grid-template-columns: 1fr;
+  gap: 0; margin-top: 3rem; max-width: 700px;
+}
+.pv-item {
+  display: grid; grid-template-columns: 60px 1fr;
+  gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--gray-200);
+  align-items: start;
+}
+.pv-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); opacity: 0.5; line-height: 1; padding-top: 0.2rem; }
+.pv-item h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+.pv-item p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.65; }
+.pv-tag { display: inline-block; font-size: 0.72rem; font-weight: 600; background: var(--gold-dim); color: var(--gold); padding: 0.2rem 0.6rem; border-radius: 100px; margin-top: 0.4rem; }
+
+@media (max-width: 768px) {
+  .srv-detail-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span>›</span><span>Услуги</span></div>
+    <div class="page-hero-badge">🏠 Полный спектр услуг</div>
+    <h1>Всё что нужно<br>для сделки<br><em>в одном месте</em></h1>
+    <p>От первой консультации до ключей в руках — сопровождаем на каждом этапе.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="anim"><span class="tag">Что мы делаем</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Наши услуги</h2></div>
+    <div class="srv-detail-grid">
+      <div class="srv-detail anim anim-d1">
+        <div class="srv-detail-head">
+          <span class="srv-detail-icon">🏠</span>
+          <div><h3>Покупка квартиры</h3><p>Вторичный рынок и новостройки</p></div>
+        </div>
+        <div class="srv-detail-body">
+          <ul>
+            <li>Бесплатная консультация и определение критериев</li>
+            <li>Подбор объектов из закрытой базы и открытых источников</li>
+            <li>Организация показов в удобное время</li>
+            <li>Юридическая проверка выбранного объекта</li>
+            <li>Ведение переговоров о цене от вашего имени</li>
+            <li>Подготовка и проверка всех документов</li>
+            <li>Сопровождение до регистрации права собственности</li>
+          </ul>
+          <div class="srv-price-tag">от 1,5% от стоимости объекта</div>
+          <a href="contacts.html" class="srv-link-btn">Оставить заявку</a>
+        </div>
+      </div>
+      <div class="srv-detail anim anim-d2">
+        <div class="srv-detail-head">
+          <span class="srv-detail-icon">💼</span>
+          <div><h3>Продажа квартиры</h3><p>Максимальная цена в минимальный срок</p></div>
+        </div>
+        <div class="srv-detail-body">
+          <ul>
+            <li>Профессиональная оценка рыночной стоимости</li>
+            <li>Фотосъёмка и подготовка объявлений</li>
+            <li>Реклама на 15+ платформах одновременно</li>
+            <li>Отбор и проверка покупателей</li>
+            <li>Переговоры о цене и условиях сделки</li>
+            <li>Юридическое сопровождение до регистрации</li>
+            <li>Помощь с поиском альтернативного жилья</li>
+          </ul>
+          <div class="srv-price-tag">от 2% от стоимости объекта</div>
+          <a href="contacts.html" class="srv-link-btn">Оставить заявку</a>
+        </div>
+      </div>
+      <div class="srv-detail anim anim-d1">
+        <div class="srv-detail-head">
+          <span class="srv-detail-icon">🔑</span>
+          <div><h3>Аренда жилья</h3><p>Снять или сдать быстро и безопасно</p></div>
+        </div>
+        <div class="srv-detail-body">
+          <ul>
+            <li>Подбор квартиры по критериям и бюджету</li>
+            <li>Показы в день обращения</li>
+            <li>Проверка арендодателя и документов</li>
+            <li>Составление безопасного договора аренды</li>
+            <li>Помощь с арендой как для физлиц, так и для юрлиц</li>
+            <li>Для собственников — поиск надёжных арендаторов</li>
+          </ul>
+          <div class="srv-price-tag">50% от месячной ставки аренды</div>
+          <a href="contacts.html" class="srv-link-btn">Оставить заявку</a>
+        </div>
+      </div>
+      <div class="srv-detail anim anim-d2">
+        <div class="srv-detail-head">
+          <span class="srv-detail-icon">🏗️</span>
+          <div><h3>Новостройки</h3><p>Работаем с 40+ застройщиками СПб</p></div>
+        </div>
+        <div class="srv-detail-body">
+          <ul>
+            <li>Независимый подбор ЖК под ваши цели</li>
+            <li>Проверка застройщика и проектной документации</li>
+            <li>Сравнение условий у разных застройщиков</li>
+            <li>Помощь с выбором планировки и этажа</li>
+            <li>Подбор ипотечной программы от застройщика или банка</li>
+            <li>Сопровождение приёмки квартиры</li>
+          </ul>
+          <div class="srv-price-tag">Бесплатно для покупателя</div>
+          <a href="contacts.html" class="srv-link-btn">Оставить заявку</a>
+        </div>
+      </div>
+      <div class="srv-detail anim anim-d1">
+        <div class="srv-detail-head">
+          <span class="srv-detail-icon">🏦</span>
+          <div><h3>Ипотечный брокер</h3><p>Лучшая ставка среди 20+ банков</p></div>
+        </div>
+        <div class="srv-detail-body">
+          <ul>
+            <li>Анализ вашей кредитной истории и ситуации</li>
+            <li>Подбор оптимальной программы ипотеки</li>
+            <li>Одновременная подача заявок в несколько банков</li>
+            <li>Помощь в подготовке документов</li>
+            <li>Сопровождение до выдачи кредита</li>
+            <li>Помощь при отказах — знаем как одобрить</li>
+          </ul>
+          <div class="srv-price-tag">Бесплатно для клиента</div>
+          <a href="contacts.html" class="srv-link-btn">Оставить заявку</a>
+        </div>
+      </div>
+      <div class="srv-detail anim anim-d2">
+        <div class="srv-detail-head">
+          <span class="srv-detail-icon">⚖️</span>
+          <div><h3>Юридическое сопровождение</h3><p>Защита интересов на каждом этапе</p></div>
+        </div>
+        <div class="srv-detail-body">
+          <ul>
+            <li>Полная юридическая проверка объекта</li>
+            <li>Составление и анализ договоров</li>
+            <li>Сопровождение альтернативных сделок</li>
+            <li>Регистрация сделки в Росреестре</li>
+            <li>Помощь при оспаривании сделок</li>
+            <li>Консультации по налогообложению</li>
+          </ul>
+          <div class="srv-price-tag">от 25 000 ₽</div>
+          <a href="contacts.html" class="srv-link-btn">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" style="background:var(--navy)">
+  <div class="container">
+    <div class="anim"><span class="tag" style="background:rgba(212,168,83,0.15)">Процесс работы</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title" style="color:var(--white)">Как проходит сделка</h2></div>
+    <div class="process-v anim anim-d2">
+      <div class="pv-item"><div class="pv-num">01</div><div><h3 style="color:var(--white)">Первая консультация</h3><p style="color:rgba(255,255,255,0.5)">Бесплатно разбираемся в вашей ситуации, отвечаем на вопросы, определяем цели.</p><span class="pv-tag">Бесплатно · 30–60 минут</span></div></div>
+      <div class="pv-item"><div class="pv-num">02</div><div><h3 style="color:var(--white)">Подписание договора</h3><p style="color:rgba(255,255,255,0.5)">Фиксируем все условия, комиссию и обязательства сторон. Без скрытых платежей.</p><span class="pv-tag">День 1</span></div></div>
+      <div class="pv-item"><div class="pv-num">03</div><div><h3 style="color:var(--white)">Подбор / реклама</h3><p style="color:rgba(255,255,255,0.5)">Для покупателей — персональный подбор. Для продавцов — профессиональная реклама.</p><span class="pv-tag">1–14 дней</span></div></div>
+      <div class="pv-item"><div class="pv-num">04</div><div><h3 style="color:var(--white)">Проверка объекта</h3><p style="color:rgba(255,255,255,0.5)">Юрист проверяет документы, историю и чистоту выбранного объекта.</p><span class="pv-tag">3–5 дней</span></div></div>
+      <div class="pv-item"><div class="pv-num">05</div><div><h3 style="color:var(--white)">Аванс и переговоры</h3><p style="color:rgba(255,255,255,0.5)">Подписываем авансовое соглашение, фиксируем цену и сроки сделки.</p><span class="pv-tag">1 день</span></div></div>
+      <div class="pv-item"><div class="pv-num">06</div><div><h3 style="color:var(--white)">Сделка и регистрация</h3><p style="color:rgba(255,255,255,0.5)">Подписание ДКП, расчёты, регистрация в Росреестре. Ключи в руках.</p><span class="pv-tag">7–14 дней</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav-footer.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

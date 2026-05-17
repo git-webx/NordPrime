@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NordPrime Realty — риелторское агентство в Санкт-Петербурге. Покупка, продажа и аренда квартир. Более 2400 сделок с 2010 года.">
+<title>NordPrime Realty — Недвижимость в Санкт-Петербурге</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100svh;
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-light) 100%);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding-top: 5rem;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-orb {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: var(--gold); opacity: 0.07; filter: blur(80px);
+  animation: orbFloat 10s ease-in-out infinite;
+}
+.hero-orb:nth-child(1) { width: 600px; height: 600px; top: -200px; right: -150px; animation-delay: 0s; }
+.hero-orb:nth-child(2) { width: 350px; height: 350px; bottom: -100px; left: -80px; background: var(--navy-light); opacity: 0.3; animation-delay: 4s; }
+@keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.08)} }
+
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  padding: 4rem 0;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(212,168,83,0.15); border: 1px solid rgba(212,168,83,0.3);
+  border-radius: 100px; padding: 0.4rem 1rem;
+  font-size: 0.75rem; font-weight: 600; color: var(--gold);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.1s forwards;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 900; color: var(--white);
+  letter-spacing: -0.03em; line-height: 1.06;
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+}
+.hero h1 em { font-style: normal; color: var(--gold); display: block; }
+.hero-sub {
+  font-size: 1.05rem; color: rgba(255,255,255,0.6);
+  line-height: 1.75; max-width: 480px; margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+}
+.hero-stats {
+  display: flex; gap: 2rem 3rem; flex-wrap: wrap;
+  margin-top: 3rem; padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+}
+.h-stat strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700; color: var(--white);
+  display: block; line-height: 1; letter-spacing: -0.02em;
+}
+.h-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 0.25rem; display: block; }
+
+/* Hero property card */
+.hero-visual { opacity: 0; animation: fadeUp 0.9s 0.4s forwards; }
+.prop-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; overflow: hidden;
+}
+
+.prop-card-img img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  border-radius:18px 18px 0 0;
+  display:block;
+}
+
+.prop-card-img {
+  height: 240px;
+  background: linear-gradient(135deg, #1a3d60, #0d2135);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem; color: rgba(255,255,255,0.15);
+  position: relative;
+}
+.prop-card-img::after { content: '🏙'; font-size: 9rem; opacity: 0.2; position: absolute; }
+.prop-tag-hot {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--gold); color: var(--navy-dark);
+  font-size: 0.72rem; font-weight: 700; padding: 0.3rem 0.75rem;
+  border-radius: 6px; letter-spacing: 0.06em;
+}
+.prop-card-body { padding: 1.5rem; }
+.prop-niche {
+  display: inline-block; background: rgba(212,168,83,0.2);
+  color: var(--gold); font-size: 0.72rem; font-weight: 700;
+  padding: 0.25rem 0.7rem; border-radius: 100px; margin-bottom: 0.75rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.prop-card-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem;
+}
+.prop-loc { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-bottom: 1rem; }
+.prop-price { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+.prop-meta { display: flex; gap: 1rem; font-size: 0.78rem; color: rgba(255,255,255,0.35); margin-top: 0.5rem; }
+.floating-cta {
+  position: absolute; bottom: -1rem; right: -1rem;
+  background: var(--gold); color: var(--navy-dark);
+  padding: 0.6rem 1.2rem; border-radius: 10px;
+  font-size: 0.8rem; font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 8px 25px rgba(212,168,83,0.4);
+  animation: floatCta 4s ease-in-out infinite;
+}
+@keyframes floatCta { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+/* TRUST STRIP */
+.trust {
+  overflow:hidden;
+  width:100%;
+  background:#111;
+   padding:18px 0;
+  /* */
+  background: var(--gray-100);
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.trust-track{
+  display:flex;
+  gap:40px;
+  width:max-content;
+  animation:scroll 25s linear infinite;
+}
+.trust-list {
+  display: flex; align-items: center; justify-content: center;
+  gap: 2.5rem; flex-wrap: wrap;
+}
+.trust-item { 
+  color:#fff;
+  font-size:16px;
+  white-space:nowrap;
+  /* */
+  display: flex; 
+  align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+.trust-item span { 
+  font-size: 1rem; }
+
+@keyframes scroll{
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-50%);
+  }
+}
+
+/* HOW IT WORKS */
+.steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.step-card {
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  border-radius: 16px; padding: 2rem;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.step-card:hover { transform: translateY(-5px); box-shadow: 0 16px 45px rgba(15,42,68,0.1); border-color: var(--navy); }
+.step-num {
+  font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900;
+  color: var(--gold); opacity: 0.2; line-height: 1; margin-bottom: 1rem;
+}
+.step-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+.step-card p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.6; }
+
+/* SERVICES PREVIEW */
+.services-bg { background: var(--navy); }
+.services-bg .sec-title { color: var(--white); }
+.services-bg .sec-sub { color: rgba(255,255,255,0.5); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(255,255,255,0.07); margin-top: 3rem; border-radius: 16px; overflow: hidden; }
+.srv-card {
+  background: var(--navy-mid); padding: 2.5rem 2rem;
+  transition: background 0.25s;
+}
+.srv-card:hover { background: var(--navy-light); }
+.srv-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.srv-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
+.srv-card p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 1rem; }
+.srv-link { font-size: 0.8rem; color: var(--gold); font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.2s; }
+.srv-link:hover { gap: 0.8rem; }
+
+/* CASES */
+.cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.case-card { border: 1.5px solid var(--gray-200); border-radius: 16px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+.case-card:hover { transform: translateY(-5px); box-shadow: 0 16px 45px rgba(15,42,68,0.12); }
+.case-head { background: var(--navy); padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.case-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); }
+.case-budget { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+.case-body { padding: 1.5rem; }
+.case-metrics { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.cm strong { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); display: block; line-height: 1; letter-spacing: -0.02em; }
+.cm span { font-size: 0.72rem; color: var(--gray-400); }
+.case-body p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.65; }
+
+/* MINI REVIEWS */
+.mini-reviews { background: var(--gray-100); }
+.reviews-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.review-mini {
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  border-radius: 16px; padding: 2rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.review-mini:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(15,42,68,0.1); }
+.stars { color: #F59E0B; font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 0.75rem; }
+.review-text { font-size: 0.88rem; color: var(--gray-600); line-height: 1.75; font-style: italic; margin-bottom: 1.25rem; }
+.rev-author { display: flex; align-items: center; gap: 0.65rem; }
+.rev-av { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--white); font-size: 0.85rem; flex-shrink: 0; }
+.rev-name { font-weight: 700; font-size: 0.85rem; color: var(--navy); display: block; }
+.rev-role { font-size: 0.75rem; color: var(--gray-400); }
+
+/* CTA BANNER */
+.cta-banner {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+  padding: var(--section) 0;
+}
+.cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.cta-banner .sec-title { color: var(--white); }
+.cta-banner .sec-sub { color: rgba(255,255,255,0.5); }
+.cta-form-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 2.5rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .steps-row { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .cases-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-row { grid-template-columns: 1fr 1fr; }
+  .cta-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .steps-row { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .reviews-row { grid-template-columns: 1fr; }
+  .trust-list { gap: 1rem; flex-direction: column; align-items: flex-start; padding: 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">🏙 Санкт-Петербург · с 2010 года</div>
+        <h1>Найдём ваш<br><em>идеальный дом</em><br>в Петербурге</h1>
+        <p class="hero-sub">Покупка, продажа и аренда недвижимости без стресса. Более 2 400 сделок — ваша безопасность наш приоритет.</p>
+        <div class="hero-btns">
+          <a href="contacts.html" class="btn-primary">Получить консультацию</a>
+          <a href="services.html" class="btn-outline">Наши услуги</a>
+        </div>
+        <div class="hero-stats">
+          <div class="h-stat"><strong><span data-target="2400" data-suffix="+">0+</span></strong><span>сделок</span></div>
+          <div class="h-stat"><strong>14 лет</strong><span>на рынке</span></div>
+          <div class="h-stat"><strong><span data-target="98" data-suffix="%">0%</span></strong><span>довольных клиентов</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" style="position:relative">
+  <div class="floating-cta">🔥 Горячее предложение</div>
+
+  <div class="prop-card">
+    <div class="prop-card-img">
+      <img src="images/Residential_Complex.png" alt="ЖК Северная Звезда">
+      <span class="prop-tag-hot">Новостройка</span>
+    </div>
+    <div class="prop-card-body">
+      <span class="prop-niche">Петроградский район</span>
+        <h3>ЖК «Мануфактура James Beck»</h3>
+      <p class="prop-loc">📍 Петроградская наб., 38</p>
+      <div class="prop-price">от 29 700 000 ₽</div>
+      <div class="prop-meta">
+        <span>2-комн.</span>
+        <span>70 м²</span>
+        <span>6–9 эт.</span>
+        </div>
+    </div>
+  </div>
+    </div>
+      <!-- <div class="hero-visual" style="position:relative">
+        <div class="floating-cta">🔥 Горячее предложение</div>
+        <div class="prop-card">
+          <div class="prop-card-img">
+            <span class="prop-tag-hot">Новостройка</span>
+          </div>
+          <div class="prop-card-body">
+            <span class="prop-niche">Центральный район</span>
+            <h3>ЖК «Северная Звезда»</h3>
+            <p class="prop-loc">📍 Петроградская наб., 44</p>
+            <div class="prop-price">от 8 200 000 ₽</div>
+            <div class="prop-meta"><span>3-комн.</span><span>87 м²</span><span>12/18 эт.</span></div>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-track">
+
+    <div class="trust-item"><span>✅</span> Юридическая проверка каждого объекта</div>
+    <div class="trust-item"><span>🔐</span> Сопровождение до регистрации права</div>
+    <div class="trust-item"><span>📋</span> Полный пакет документов</div>
+    <div class="trust-item"><span>⭐</span> Рейтинг 4.9 / 5.0 на Авито</div>
+    <div class="trust-item"><span>🏦</span> Ипотека от 20+ банков</div>
+
+    <!-- ДУБЛЬ для бесконечной прокрутки -->
+    <div class="trust-item"><span>✅</span> Юридическая проверка каждого объекта</div>
+    <div class="trust-item"><span>🔐</span> Сопровождение до регистрации права</div>
+    <div class="trust-item"><span>📋</span> Полный пакет документов</div>
+    <div class="trust-item"><span>⭐</span> Рейтинг 4.9 / 5.0 на Авито</div>
+    <div class="trust-item"><span>🏦</span> Ипотека от 20+ банков</div>
+
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="anim"><span class="tag">Как мы работаем</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title">Просто. Понятно. Безопасно.</h2></div>
+    <div class="steps-row">
+      <div class="step-card anim anim-d1">
+        <div class="step-num">01</div>
+        <h3>Бесплатная консультация</h3>
+        <p>Разбираемся в вашей ситуации, отвечаем на вопросы и предлагаем оптимальный сценарий.</p>
+      </div>
+      <div class="step-card anim anim-d2">
+        <div class="step-num">02</div>
+        <h3>Подбор объектов</h3>
+        <p>Показываем только те варианты, которые точно соответствуют вашим критериям и бюджету.</p>
+      </div>
+      <div class="step-card anim anim-d3">
+        <div class="step-num">03</div>
+        <h3>Юридическая проверка</h3>
+        <p>Проверяем документы, историю объекта и чистоту сделки — ваша безопасность гарантирована.</p>
+      </div>
+      <div class="step-card anim anim-d4">
+        <div class="step-num">04</div>
+        <h3>Ключи в руках</h3>
+        <p>Сопровождаем до момента регистрации права собственности и передачи ключей.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section-pad services-bg">
+  <div class="container">
+    <div class="anim"><span class="tag" style="background:rgba(212,168,83,0.15)">Услуги</span></div>
+    <div class="anim anim-d1">
+      <h2 class="sec-title">Полный спектр услуг<br>в сфере недвижимости</h2>
+      <p class="sec-sub">От поиска объекта до регистрации права собственности — всё в одном агентстве.</p>
+    </div>
+    <div class="services-grid anim anim-d2">
+      <div class="srv-card">
+        <span class="srv-icon">🏠</span>
+        <h3>Покупка квартиры</h3>
+        <p>Подбор, проверка и сопровождение сделки от А до Я</p>
+        <a href="services.html" class="srv-link">Подробнее →</a>
+      </div>
+      <div class="srv-card">
+        <span class="srv-icon">💼</span>
+        <h3>Продажа квартиры</h3>
+        <p>Оценка, реклама и поиск покупателя по лучшей цене</p>
+        <a href="services.html" class="srv-link">Подробнее →</a>
+      </div>
+      <div class="srv-card">
+        <span class="srv-icon">🔑</span>
+        <h3>Аренда жилья</h3>
+        <p>Помогаем арендовать или сдать квартиру быстро и безопасно</p>
+        <a href="services.html" class="srv-link">Подробнее →</a>
+      </div>
+      <div class="srv-card">
+        <span class="srv-icon">🏗️</span>
+        <h3>Новостройки</h3>
+        <p>Работаем с 40+ застройщиками СПб, помогаем с ипотекой</p>
+        <a href="services.html" class="srv-link">Подробнее →</a>
+      </div>
+      <div class="srv-card">
+        <span class="srv-icon">🏦</span>
+        <h3>Ипотечный брокер</h3>
+        <p>Подбираем лучшую ставку среди 20+ банков-партнёров</p>
+        <a href="services.html" class="srv-link">Подробнее →</a>
+      </div>
+      <div class="srv-card">
+        <span class="srv-icon">⚖️</span>
+        <h3>Юр. сопровождение</h3>
+        <p>Проверка документов, договоры, регистрация сделки</p>
+        <a href="services.html" class="srv-link">Подробнее →</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <a href="services.html" class="btn-primary">Все услуги и цены</a>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section-pad">
+  <div class="container">
+    <div class="anim"><span class="tag">Кейсы</span></div>
+    <div class="anim anim-d1">
+      <h2 class="sec-title">Результаты наших клиентов</h2>
+      <p class="sec-sub">Реальные цифры из реальных сделок</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card anim anim-d1">
+        <div class="case-head">
+          <span class="case-tag">Онлайн-школа → Квартира</span>
+          <span class="case-budget">бюджет: 8 млн ₽</span>
+        </div>
+        <div class="case-body">
+          <div class="case-metrics">
+            <div class="cm"><strong>21 день</strong><span>поиска</span></div>
+            <div class="cm"><strong>−7%</strong><span>от начальной цены</span></div>
+          </div>
+          <p>Клиент переезжал из Москвы. Подобрали 3-комнатную в Петроградском районе ниже рынка, полная юридическая проверка за 5 дней.</p>
+        </div>
+      </div>
+      <div class="case-card anim anim-d2">
+        <div class="case-head">
+          <span class="case-tag">Продажа за 11 дней</span>
+          <span class="case-budget">цена: 12.5 млн ₽</span>
+        </div>
+        <div class="case-body">
+          <div class="case-metrics">
+            <div class="cm"><strong>+8%</strong><span>выше рынка</span></div>
+            <div class="cm"><strong>11 дней</strong><span>до задатка</span></div>
+          </div>
+          <p>Профессиональная фотосъёмка, правильное описание и ценообразование позволили продать 2-комнатную на Васильевском острове за рекордный срок.</p>
+        </div>
+      </div>
+      <div class="case-card anim anim-d3">
+        <div class="case-head">
+          <span class="case-tag">Ипотека с выгодой</span>
+          <span class="case-budget">сумма: 6.2 млн ₽</span>
+        </div>
+        <div class="case-body">
+          <div class="case-metrics">
+            <div class="cm"><strong>−1.4%</strong><span>к ставке</span></div>
+            <div class="cm"><strong>экономия: 580 000 ₽</span></div>
+          </div>
+          <p>Подали заявки в 8 банков одновременно, выбрали лучшие условия. Экономия на процентах за 20 лет составила более 580 000 ₽.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI REVIEWS -->
+<section class="section-pad mini-reviews">
+  <div class="container">
+    <div class="anim"><span class="tag">Отзывы</span></div>
+    <div class="anim anim-d1">
+      <h2 class="sec-title">Что говорят клиенты</h2>
+    </div>
+    <div class="reviews-row">
+      <div class="review-mini anim anim-d1">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">«Продали трёхкомнатную за 3 недели выше рыночной цены. Агент вёл каждый шаг, никаких сюрпризов. Рекомендую всем.»</p>
+        <div class="rev-author">
+          <div class="rev-av">АК</div>
+          <div><span class="rev-name">Алексей Кузнецов</span><span class="rev-role">Продал квартиру на Васильевском</span></div>
+        </div>
+      </div>
+      <div class="review-mini anim anim-d2">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">«Купили первую квартиру через ипотеку. Помогли выбрать банк — ставка вышла ниже, чем ожидала. Юрист всё проверил чисто.»</p>
+        <div class="rev-author">
+          <div class="rev-av">НС</div>
+          <div><span class="rev-name">Наталья Смирнова</span><span class="rev-role">Первая квартира в СПб</span></div>
+        </div>
+      </div>
+      <div class="review-mini anim anim-d3">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">«Сдавали квартиру сами 4 месяца — безрезультатно. Через агентство нашли арендаторов за 5 дней. Жалею, что не обратился сразу.»</p>
+        <div class="rev-author">
+          <div class="rev-av">ДМ</div>
+          <div><span class="rev-name">Дмитрий Морозов</span><span class="rev-role">Аренда на Петроградской</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="reviews.html" class="btn-navy">Все отзывы</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="anim">
+        <span class="tag" style="background:rgba(212,168,83,0.15)">Бесплатная консультация</span>
+        <h2 class="sec-title" style="color:var(--white)">Оставьте заявку — перезвоним за 15 минут</h2>
+        <p class="sec-sub">Расскажите что вам нужно — мы предложим лучшее решение. Без давления и обязательств.</p>
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0.75rem">
+          <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;color:rgba(255,255,255,0.5)"><span style="color:var(--gold)">✓</span> Работаем по всему Санкт-Петербургу</div>
+          <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;color:rgba(255,255,255,0.5)"><span style="color:var(--gold)">✓</span> Выезд на объект бесплатно</div>
+          <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.9rem;color:rgba(255,255,255,0.5)"><span style="color:var(--gold)">✓</span> Полная конфиденциальность</div>
+        </div>
+      </div>
+      <div class="cta-form-box anim anim-d2">
+        <form data-tg>
+          <div class="form-row">
+            <div class="form-group"><label>Имя</label><input type="text" name="name" placeholder="Ваше имя" required></div>
+            <div class="form-group"><label>Телефон</label><input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></div>
+          </div>
+          <div class="form-group">
+            <label>Что вас интересует?</label>
+            <select name="service">
+              <option value="" disabled selected>Выберите услугу</option>
+              <option>Купить квартиру</option>
+              <option>Продать квартиру</option>
+              <option>Аренда жилья</option>
+              <option>Новостройки</option>
+              <option>Ипотека</option>
+              <option>Консультация</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Комментарий</label>
+            <textarea name="message" placeholder="Расскажите о вашей задаче (необязательно)"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Отправить заявку →</button>
+          <div class="form-success">✅ Заявка принята! Перезвоним вам в течение 15 минут в рабочее время.</div>
+          <div class="form-error">⚠️ Ошибка отправки. Позвоните нам: <a href="tel:+78121234567" style="color:var(--gold)">+7 (812) 123-45-67</a></div>
+          <p style="font-size:0.72rem;color:rgba(255,255,255,0.25);margin-top:0.75rem;text-align:center">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="nav-footer.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

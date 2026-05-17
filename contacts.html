@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакты — NordPrime Realty</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .contacts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        margin-top: 3rem;
+      }
+      .contact-form-box {
+        background: var(--navy);
+        border-radius: 24px;
+        padding: 3rem;
+      }
+      .contact-form-box h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 0.5rem;
+      }
+      .contact-form-box p {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 2rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .contact-block {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .contact-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--gold-dim);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+        border: 1px solid rgba(212, 168, 83, 0.2);
+      }
+      .contact-block h4 {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--gray-400);
+        margin-bottom: 0.25rem;
+      }
+      .contact-block p,
+      .contact-block a {
+        font-size: 0.95rem;
+        color: var(--navy);
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      .contact-block a {
+        transition: color 0.2s;
+      }
+      .contact-block a:hover {
+        color: var(--gold);
+      }
+      .contact-block .sub {
+        font-size: 0.8rem;
+        color: var(--gray-400);
+        font-weight: 400;
+        margin-top: 0.15rem;
+      }
+
+      .map-placeholder {
+        background: linear-gradient(
+          135deg,
+          var(--navy-dark),
+          var(--navy-light)
+        );
+        border-radius: 16px;
+        height: 300px;
+        margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.4);
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .map-placeholder p {
+        font-size: 0.82rem;
+      }
+
+      .hours-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .hour-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .hour-row:last-child {
+        border-bottom: none;
+      }
+      .hour-row span:first-child {
+        color: var(--gray-600);
+      }
+      .hour-row span:last-child {
+        font-weight: 600;
+        color: var(--navy);
+      }
+
+      .messengers {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+      .messenger-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.1rem;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition: all 0.2s;
+        border: 1.5px solid;
+      }
+      .tg {
+        border-color: #2ca5e0;
+        color: #2ca5e0;
+      }
+      .tg:hover {
+        background: #2ca5e0;
+        color: var(--white);
+      }
+      .wa {
+        border-color: #25d366;
+        color: #25d366;
+      }
+      .wa:hover {
+        background: #25d366;
+        color: var(--white);
+      }
+      .vk {
+        border-color: #4680c2;
+        color: #4680c2;
+      }
+      .vk:hover {
+        background: #4680c2;
+        color: var(--white);
+      }
+
+      .offices-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .office-card {
+        border: 1.5px solid var(--gray-200);
+        border-radius: 16px;
+        padding: 1.75rem;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .office-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 35px rgba(15, 42, 68, 0.1);
+      }
+      .office-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 0.25rem;
+      }
+      .office-addr {
+        font-size: 0.85rem;
+        color: var(--gray-600);
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
+      }
+      .office-phone {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--navy);
+      }
+      .office-metro {
+        font-size: 0.78rem;
+        color: var(--gray-400);
+        margin-top: 0.4rem;
+      }
+
+      @media (max-width: 1024px) {
+        .contacts-grid {
+          grid-template-columns: 1fr;
+        }
+        .offices-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .offices-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="nav-placeholder"></div>
+
+    <section class="page-hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Главная</a><span>›</span><span>Контакты</span>
+        </div>
+        <div class="page-hero-badge">📞 Ответим за 15 минут</div>
+        <h1>Свяжитесь<br /><em>с нами</em></h1>
+        <p>
+          Оставьте заявку или напишите в мессенджер — ответим быстро и без
+          скриптов. Живой разговор о вашей ситуации.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="contacts-grid">
+          <!-- FORM -->
+          <div class="contact-form-box anim">
+            <h3>Оставьте заявку</h3>
+            <p>
+              Перезвоним в течение 15 минут в рабочее время. Расскажите о вашей
+              задаче.
+            </p>
+            <form data-tg id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Имя *</label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Ваше имя"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Телефон *</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+7 (___) ___-__-__"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="your@email.ru" />
+              </div>
+              <div class="form-group">
+                <label>Что вас интересует?</label>
+                <select name="service">
+                  <option value="" disabled selected>Выберите услугу</option>
+                  <option>Купить квартиру</option>
+                  <option>Продать квартиру</option>
+                  <option>Аренда — снять</option>
+                  <option>Аренда — сдать</option>
+                  <option>Новостройки</option>
+                  <option>Ипотека</option>
+                  <option>Юридическая консультация</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Бюджет</label>
+                <select name="budget">
+                  <option value="" disabled selected>Укажите бюджет</option>
+                  <option>до 5 млн ₽</option>
+                  <option>5–8 млн ₽</option>
+                  <option>8–12 млн ₽</option>
+                  <option>12–20 млн ₽</option>
+                  <option>более 20 млн ₽</option>
+                  <option>Не определился</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Район</label>
+                <select name="district">
+                  <option value="" disabled selected>
+                    Предпочтительный район
+                  </option>
+                  <option>Центральный</option>
+                  <option>Петроградский</option>
+                  <option>Василеостровский</option>
+                  <option>Адмиралтейский</option>
+                  <option>Московский</option>
+                  <option>Калининский</option>
+                  <option>Невский</option>
+                  <option>Выборгский</option>
+                  <option>Приморский</option>
+                  <option>Любой район</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Комментарий</label>
+                <textarea
+                  name="message"
+                  placeholder="Расскажите подробнее о вашей ситуации..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-submit">
+                Отправить заявку →
+              </button>
+              <div class="form-success">
+                ✅ Заявка принята! Перезвоним вам в течение 15 минут в рабочее
+                время (Пн–Пт 9:00–20:00, Сб 10:00–18:00).
+              </div>
+              <div class="form-error">
+                ⚠️ Ошибка отправки. Позвоните нам напрямую:
+                <a href="tel:+78121234567" style="color: var(--gold)"
+                  >+7 (812) 123-45-67</a
+                >
+              </div>
+              <p
+                style="
+                  font-size: 0.72rem;
+                  color: rgba(255, 255, 255, 0.2);
+                  margin-top: 0.75rem;
+                  text-align: center;
+                "
+              >
+                Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности
+              </p>
+            </form>
+          </div>
+
+          <!-- INFO -->
+          <div class="anim anim-d2">
+            <span class="tag">Контактная информация</span>
+            <h2 class="sec-title" style="margin-bottom: 2rem">
+              Как с нами<br />связаться
+            </h2>
+
+            <div class="contact-info">
+              <div class="contact-block">
+                <div class="contact-icon">📞</div>
+                <div>
+                  <h4>Телефон</h4>
+                  <a href="tel:+78121234567">+7 (812) 123-45-67</a>
+                  <div class="sub">Пн–Пт: 9:00–20:00, Сб: 10:00–18:00</div>
+                </div>
+              </div>
+              <div class="contact-block">
+                <div class="contact-icon">📧</div>
+                <div>
+                  <h4>Email</h4>
+                  <a href="mailto:info@nordprime.ru">info@nordprime.ru</a>
+                  <div class="sub">Ответим в течение 2 часов</div>
+                </div>
+              </div>
+              <div class="contact-block">
+                <div class="contact-icon">📍</div>
+                <div>
+                  <h4>Главный офис</h4>
+                  <p>Невский проспект, 88, офис 310</p>
+                  <div class="sub">М. Маяковская, 3 мин. пешком</div>
+                </div>
+              </div>
+              <div class="contact-block">
+                <div class="contact-icon">🕐</div>
+                <div>
+                  <h4>Режим работы</h4>
+                  <div class="hours-grid">
+                    <div class="hour-row">
+                      <span>Понедельник</span><span>9:00–20:00</span>
+                    </div>
+                    <div class="hour-row">
+                      <span>Вторник</span><span>9:00–20:00</span>
+                    </div>
+                    <div class="hour-row">
+                      <span>Среда</span><span>9:00–20:00</span>
+                    </div>
+                    <div class="hour-row">
+                      <span>Четверг</span><span>9:00–20:00</span>
+                    </div>
+                    <div class="hour-row">
+                      <span>Пятница</span><span>9:00–20:00</span>
+                    </div>
+                    <div class="hour-row">
+                      <span>Суббота</span><span>10:00–18:00</span>
+                    </div>
+                    <div class="hour-row">
+                      <span style="margin-right: 5px"> Воскресенье:</span>
+                      <span>По договорённости</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div>
+                <h4
+                  style="
+                    font-size: 0.78rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.1em;
+                    color: var(--gray-400);
+                    margin-bottom: 0.75rem;
+                  "
+                >
+                  Мессенджеры
+                </h4>
+                <div class="messengers">
+                  <a href="#" class="messenger-btn tg">✈ Telegram</a>
+                  <a href="#" class="messenger-btn wa">💬 WhatsApp</a>
+                  <a href="#" class="messenger-btn vk">В ВКонтакте</a>
+                </div>
+              </div> -->
+            </div>
+
+            <div class="map-placeholder">
+              <span style="font-size: 2rem">🗺️</span>
+              <div>
+                <p style="font-weight: 600; color: rgba(255, 255, 255, 0.6)">
+                  Невский пр., 88, офис 310
+                </p>
+                <p>Здесь будет карта Яндекс/Google Maps</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFICES -->
+    <section class="section-pad" style="background: var(--gray-100)">
+      <div class="container">
+        <div class="anim"><span class="tag">Наши офисы</span></div>
+        <div class="anim anim-d1">
+          <h2 class="sec-title">Три офиса в Петербурге</h2>
+        </div>
+        <div class="offices-grid">
+          <div class="office-card anim anim-d1">
+            <div class="office-name">Главный офис</div>
+            <div class="office-addr">
+              Невский проспект, 88, офис 310, 3-й этаж
+            </div>
+            <div class="office-phone">
+              <a href="tel:+78121234567">+7 (812) 123-45-67</a>
+            </div>
+            <div class="office-metro">🚇 М. Маяковская · 3 мин.</div>
+          </div>
+          <div class="office-card anim anim-d2">
+            <div class="office-name">Офис Петроградский</div>
+            <div class="office-addr">Большой проспект П.С., 35, офис 201</div>
+            <div class="office-phone">
+              <a href="tel:+78121234568">+7 (812) 123-45-68</a>
+            </div>
+            <div class="office-metro">🚇 М. Петроградская · 5 мин.</div>
+          </div>
+          <div class="office-card anim anim-d3">
+            <div class="office-name">Офис Московский</div>
+            <div class="office-addr">Московский проспект, 196, офис 47</div>
+            <div class="office-phone">
+              <a href="tel:+78121234569">+7 (812) 123-45-69</a>
+            </div>
+            <div class="office-metro">🚇 М. Московская · 2 мин.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+    <script src="nav-footer.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

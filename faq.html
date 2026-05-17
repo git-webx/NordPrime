@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — NordPrime Realty</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.faq-layout { display: grid; grid-template-columns: 240px 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+.faq-nav { position: sticky; top: 6rem; }
+.faq-nav-item { display: block; padding: 0.65rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: var(--gray-600); cursor: pointer; transition: all 0.2s; border: none; background: none; width: 100%; text-align: left; }
+.faq-nav-item:hover { background: var(--gray-100); color: var(--navy); }
+.faq-nav-item.active { background: var(--navy); color: var(--white); }
+.faq-group { margin-bottom: 3rem; }
+.faq-group-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--gold); display: inline-block; }
+.faq-item { background: var(--white); border: 1.5px solid var(--gray-200); border-radius: 12px; margin-bottom: 0.75rem; overflow: hidden; transition: border-color 0.2s; }
+.faq-item.open { border-color: var(--navy); }
+.faq-q { padding: 1.25rem 1.5rem; font-weight: 600; font-size: 0.92rem; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; user-select: none; }
+.faq-q::after { content: '+'; font-size: 1.4rem; color: var(--gold); transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s; }
+.faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.25rem; }
+.faq-a p { font-size: 0.88rem; color: var(--gray-600); line-height: 1.75; }
+
+.search-bar { display: flex; align-items: center; gap: 0.75rem; background: var(--white); border: 1.5px solid var(--gray-200); border-radius: 10px; padding: 0.75rem 1.25rem; margin-bottom: 2rem; }
+.search-bar input { border: none; outline: none; font-family: 'Manrope', sans-serif; font-size: 0.9rem; color: var(--text); width: 100%; background: transparent; }
+.search-bar input::placeholder { color: var(--gray-400); }
+.search-bar span { font-size: 1.1rem; }
+
+@media (max-width: 900px) {
+  .faq-layout { grid-template-columns: 1fr; }
+  .faq-nav { position: static; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .faq-nav-item { width: auto; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span>›</span><span>FAQ</span></div>
+    <div class="page-hero-badge">❓ Часто задают вопросы</div>
+    <h1>Ответы на<br><em>ваши вопросы</em></h1>
+    <p>Собрали самые частые вопросы от клиентов о покупке, продаже, аренде и работе с нашим агентством.</p>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="search-bar anim">
+      <span>🔍</span>
+      <input type="text" id="faqSearch" placeholder="Поиск по вопросам...">
+    </div>
+    <div class="faq-layout">
+      <div class="faq-nav anim">
+        <button class="faq-nav-item active" onclick="scrollTo('buy')">🏠 Покупка</button>
+        <button class="faq-nav-item" onclick="scrollTo('sell')">💼 Продажа</button>
+        <button class="faq-nav-item" onclick="scrollTo('rent')">🔑 Аренда</button>
+        <button class="faq-nav-item" onclick="scrollTo('mortgage')">🏦 Ипотека</button>
+        <button class="faq-nav-item" onclick="scrollTo('legal')">⚖️ Документы</button>
+        <button class="faq-nav-item" onclick="scrollTo('agency')">🤝 Агентство</button>
+      </div>
+
+      <div>
+        <!-- ПОКУПКА -->
+        <div class="faq-group anim" id="buy">
+          <div class="faq-group-title">🏠 Покупка квартиры</div>
+          <div class="faq-item"><div class="faq-q">Сколько времени занимает подбор квартиры?</div><div class="faq-a"><p>В среднем 1–3 недели активного поиска. Зависит от чёткости критериев и района. Чем конкретнее ваши пожелания — тем быстрее результат. Первые варианты присылаем в день обращения.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Что входит в юридическую проверку объекта?</div><div class="faq-a"><p>Выписка из ЕГРН, история переходов права собственности, наличие обременений и арестов, задолженности по ЖКХ, проверка прописанных и лиц с правом пользования, анализ документов продавца.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Можно ли купить квартиру дистанционно?</div><div class="faq-a"><p>Да. Мы организуем видеопоказы, готовим подробные фото- и видеоотчёты. Документы можно подписать по доверенности или через МФЦ в вашем городе.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Что такое аванс и задаток — в чём разница?</div><div class="faq-a"><p>Аванс возвращается при любом отказе сторон. Задаток — если сделка срывается по вине покупателя, он теряется; если по вине продавца — возвращается в двойном размере. Мы помогаем выбрать правильную форму под вашу ситуацию.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Какие дополнительные расходы при покупке?</div><div class="faq-a"><p>Госпошлина за регистрацию — 2 000 ₽. Нотариус (если требуется) — 5 000–20 000 ₽. Оценка квартиры для ипотеки — 3 000–7 000 ₽. Страховка по ипотеке — 0,3–0,5% в год. Всё это фиксированные расходы, не зависящие от агентства.</p></div></div>
+        </div>
+
+        <!-- ПРОДАЖА -->
+        <div class="faq-group anim" id="sell">
+          <div class="faq-group-title">💼 Продажа квартиры</div>
+          <div class="faq-item"><div class="faq-q">Как долго в среднем продаётся квартира?</div><div class="faq-a"><p>При правильном ценообразовании — 2–4 недели до задатка. Регистрация занимает ещё 7–14 дней. Если цена завышена, продажа затягивается на месяцы — это наша главная задача: поставить верную цену.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Нужно ли делать ремонт перед продажей?</div><div class="faq-a"><p>Часто нет. Мы оцениваем, окупится ли ремонт при продаже. Обычно достаточно косметической подготовки: чистота, нейтральный декор, профессиональные фото. Это даёт +5–10% к цене без больших вложений.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Что такое альтернативная сделка?</div><div class="faq-a"><p>Одновременная продажа вашей квартиры и покупка новой. Деньги от продажи сразу идут на покупку. Мы координируем всех участников и проводим обе сделки в один день.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Нужно ли платить налог с продажи?</div><div class="faq-a"><p>Если владеете квартирой более 5 лет (или 3 лет при наследстве/дарении/единственном жилье) — налога нет. Если меньше — 13% с разницы между ценой продажи и покупки. Наш юрист поможет минимизировать налог законными способами.</p></div></div>
+        </div>
+
+        <!-- АРЕНДА -->
+        <div class="faq-group anim" id="rent">
+          <div class="faq-group-title">🔑 Аренда жилья</div>
+          <div class="faq-item"><div class="faq-q">Как быстро можно найти квартиру в аренду?</div><div class="faq-a"><p>Первые показы организуем в день обращения. Стандартный срок — 3–7 дней до подписания договора. В высокий сезон (август–сентябрь) чуть дольше.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Чем отличается наш договор аренды от обычного?</div><div class="faq-a"><p>Наш договор защищает обе стороны: фиксирует условия повышения цены, порядок досрочного расторжения, ответственность за ущерб. Юрист составляет документ индивидуально под ситуацию.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Проверяете ли вы арендаторов?</div><div class="faq-a"><p>Да. Проверяем паспортные данные, платёжеспособность, при необходимости — кредитную историю. Это снижает риск проблемных арендаторов до минимума.</p></div></div>
+        </div>
+
+        <!-- ИПОТЕКА -->
+        <div class="faq-group anim" id="mortgage">
+          <div class="faq-group-title">🏦 Ипотека</div>
+          <div class="faq-item"><div class="faq-q">Помогаете ли вы при отказе банка?</div><div class="faq-a"><p>Да. Анализируем причину отказа, исправляем ситуацию и подаём в другие банки. В 70% случаев удаётся добиться одобрения даже после первоначального отказа.</p></div></div>
+          <div class="faq-item"><div class="faq-q">На сколько банков подаётся заявка?</div><div class="faq-a"><p>Одновременно в 5–8 банков. Это не портит кредитную историю при подаче через брокера. Выбираем лучшее одобренное предложение.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Бесплатно ли работает ипотечный брокер?</div><div class="faq-a"><p>Да, абсолютно бесплатно для клиента. Наш брокер получает вознаграждение от банка при оформлении ипотеки — это стандартная практика на рынке.</p></div></div>
+        </div>
+
+        <!-- ДОКУМЕНТЫ -->
+        <div class="faq-group anim" id="legal">
+          <div class="faq-group-title">⚖️ Документы и юридика</div>
+          <div class="faq-item"><div class="faq-q">Нужен ли нотариус при сделке?</div><div class="faq-a"><p>Нотариус обязателен при: продаже доли, сделках с несовершеннолетними, некоторых ипотечных программах. В остальных случаях — простая письменная форма договора.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Как проходит регистрация сделки?</div><div class="faq-a"><p>Через МФЦ или напрямую в Росреестр. Занимает 5–9 рабочих дней. При электронной регистрации через банк — 1–3 дня. Мы готовим все документы и сопровождаем на регистрацию.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Когда передаются деньги при покупке?</div><div class="faq-a"><p>Стандартно — через банковскую ячейку или аккредитив. Продавец получает деньги только после регистрации сделки. Это защищает обе стороны.</p></div></div>
+        </div>
+
+        <!-- АГЕНТСТВО -->
+        <div class="faq-group anim" id="agency">
+          <div class="faq-group-title">🤝 Работа с агентством</div>
+          <div class="faq-item"><div class="faq-q">Можно ли расторгнуть договор с агентством?</div><div class="faq-a"><p>Да, по взаимному соглашению. Условия расторжения прописаны в договоре до его подписания. Мы работаем без «ловушек» — если вам не подходит сотрудничество, мы расстанемся без претензий.</p></div></div>
+          <div class="faq-item"><div class="faq-q">Как часто агент выходит на связь?</div><div class="faq-a"><p>Не реже 2 раз в неделю — плановые отчёты. При важных событиях — в день их наступления. Вы всегда знаете, что происходит. Никакого «пропал без вести».</p></div></div>
+          <div class="faq-item"><div class="faq-q">Работаете ли вы в выходные?</div><div class="faq-a"><p>Да. Суббота с 10:00 до 18:00, воскресенье — по договорённости. Показы и срочные вопросы решаем в любое время.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--navy);padding:var(--section) 0">
+  <div class="container" style="text-align:center;max-width:600px">
+    <div class="anim"><span class="tag" style="background:rgba(212,168,83,0.15)">Не нашли ответ?</span></div>
+    <div class="anim anim-d1"><h2 class="sec-title" style="color:var(--white)">Спросите нас напрямую</h2><p style="color:rgba(255,255,255,0.5);margin-top:0.5rem">Позвоните или напишите — ответим в течение 15 минут в рабочее время.</p></div>
+    <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap" class="anim anim-d2">
+      <a href="tel:+78121234567" class="btn-primary">📞 +7 (812) 123-45-67</a>
+      <a href="contacts.html" class="btn-outline">Написать нам</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav-footer.js"></script>
+<script src="main.js"></script>
+<script>
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.faq-nav-item').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+// FAQ Search
+document.getElementById('faqSearch').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const text = item.textContent.toLowerCase();
+    item.style.display = text.includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
